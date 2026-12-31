@@ -1,5 +1,6 @@
 ---
 id: choose-stable-id
+summary: One-line summary of the decision or reference
 type: concept
 scope: project-or-domain
 status: draft

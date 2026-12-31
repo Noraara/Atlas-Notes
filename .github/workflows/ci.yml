@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ['3.9', '3.12']
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run Atlas unit tests (stdlib only)
+        run: python -m unittest discover -s tests -v
+      - name: Verify Harbor Library workspace fixture
+        run: |
+          python skills/atlas-notes/scripts/atlas.py check examples/harbor-library/workspace --health
+          python skills/atlas-notes/scripts/atlas.py search examples/harbor-library/workspace "48 hours pickup window" --limit 5 --format text

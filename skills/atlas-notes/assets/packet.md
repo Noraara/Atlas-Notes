@@ -4,7 +4,7 @@
 - Task ID:
 - Scope:
 ## Context
-Constraints, decisions, relevant evidence with limits, unknowns, acceptance scenarios.
+Constraints, decisions, relevant evidence with limits, unknowns, acceptance criteria.
 ## Result
-Changed artifacts/behavior, decisions, actual checks and evidence, findings, unresolved work, next action.
-Omit the irrelevant section. Mark pass/fail/unverified/not-applicable. Keep publication, runtime, visual and approval results separate. Never include credentials or authentication state.
+Changed artifacts/behavior, new decisions (delta), actual checks and evidence, findings, unresolved work, next action.
+Omit the irrelevant section. Mark pass/fail/unverified/not-applicable. Keep build, runtime, visual, publication, and user acceptance results separate. Never include credentials or authentication state.

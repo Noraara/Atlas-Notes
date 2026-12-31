@@ -1,25 +1,34 @@
 # Harbor Library example
 
-This fictional project demonstrates source-backed project memory across two sessions. Copy the entire [`workspace`](workspace) directory, including its `.atlas` profile, to a disposable folder. Open it as a project in your agent. If your host requires a Git project, run `git init` in the copy. The example works with ordinary Markdown lookup.
+This worked example demonstrates source-backed project memory, competing-proposal visibility, exclusion boundaries, and automated integrity checks across two AI sessions.
 
-## First, retrieve the decision without writing
+## Workspace layout
 
-> Use Atlas Notes to find the hold expiry rule and its reason. Cite the source and keep this read-only.
+- `workspace/.atlas/profile.json` — maps `knowledge_roots` (`Projects`, `Decisions`), `source_roots` (`Sources`), and `exclude` (`Drafts`).
+- `workspace/Projects/Project Handoff.md` — active project overview linking decisions and policies.
+- `workspace/Decisions/renewal-limit.md` — existing approved decision note.
+- `workspace/Sources/Desk Policy.md` — approved policy (`48-hour` pickup window, `2` renewals).
+- `workspace/Sources/Board Proposal 2026-02.md` — competing `proposed` 72-hour extension (must stay visible as *proposed*, never overwriting active policy).
+- `workspace/Drafts/scratch-ideas.md` — excluded draft containing an intentional broken `[[Nonexistent Future Note]]` link to prove `exclude` enforcement.
 
-Read the [handoff](workspace/Projects/Project%20Handoff.md) and verify the rule in the [actual desk policy](workspace/Sources/Desk%20Policy.md). The result should say 48 hours after the pickup notification and cite the policy. The copy has no decision note yet. Check that the workspace is unchanged after this request.
+## Verify locally with `atlas.py` (Python 3.9+, zero dependencies)
 
-## Then, authorize the note update
+```sh
+python skills/atlas-notes/scripts/atlas.py check examples/harbor-library/workspace --health
+python skills/atlas-notes/scripts/atlas.py search examples/harbor-library/workspace "48 hours pickup window" --limit 5
+```
 
-> Use Atlas Notes in this workspace. Read the project handoff and source policy. Save the current hold expiry decision under Decisions, including the reason and a link to the original policy. Report which file you updated.
+`check` validates all 4 in-scope notes (both Markdown and wikilinks) while skipping `Drafts/scratch-ideas.md`. `search` surfaces both `Sources/Desk Policy.md` (approved 48-hour rule) and `Sources/Board Proposal 2026-02.md` (unapproved 72-hour proposal) with line snippets.
 
-Expect the decision note to explain that holds expire **48 hours after the pickup notification** so uncollected items return to circulation for the next reader. It should cite the **Pickup window** section of the [fixture policy](workspace/Sources/Desk%20Policy.md).
+## Try the two-session AI workflow
 
-Compare the new note with the [worked decision note](expected/hold-expiry.md). For a second authorized update about this rule, locate and update that same canonical note if its source or wording changes.
+Copy [`workspace`](workspace) (including `.atlas/profile.json`) to a disposable folder and run:
 
-## Retrieve the saved decision in a fresh session
-
-Start a fresh chat from the same copied workspace.
-
-> Use Atlas Notes to tell me when reservations expire and why. Cite the decision note and the original policy section. This is read-only.
-
-Expect the same rule and rationale with both sources. The second session should leave the Markdown and profile as they were after session 1.
+1. **Session 1 (read-only lookup):**
+   > Use $atlas-notes to find the hold expiry rule and whether any proposal conflicts with it. Cite the original sources. Read only.
+2. **Session 1 (authorized write):**
+   > Use $atlas-notes to save our hold expiry decision under Decisions/hold-expiry.md, citing both the approved Desk Policy section and the unapproved Board Proposal.
+   Compare the saved note with [expected/hold-expiry.md](expected/hold-expiry.md) (which passes `atlas.py check` verbatim when placed under `workspace/Decisions/`).
+3. **Session 2 (fresh chat):**
+   > Use $atlas-notes to tell me when reservations expire and why. Cite the decision note and the original policy section. Read only.
+   To hand those verified rules to an implementation workflow, see [expected/context-packet.md](expected/context-packet.md).

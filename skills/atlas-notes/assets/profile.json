@@ -12,11 +12,7 @@
   ],
   "graph_scope": [],
   "exclude": [
-    ".git",
-    ".obsidian",
-    ".atlas",
-    "graphify-out",
-    "node_modules"
+    "Drafts"
   ],
   "native_validator": null
 }
